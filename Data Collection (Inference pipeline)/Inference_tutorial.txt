@@ -1,0 +1,14 @@
+1. In the same folder as the main.py file, creat a filed named ".env"
+2. On every separate line enter the following and fill in the respective fields:
+	i) OPENAI_API_KEY=<key>
+	ii) DEEPINFRA_API_KEY=<key>
+	iii) DEEPINFRA_BASE_URL=<url>
+	Note: You can also use Anyscale, or any other AI infrastructure provider.
+3. Install the requirements: pip install -r requirements.txt
+4. Run main.py and specify (1) model name, (2) input file with the full path, and (3) the int corresponding to the prompt, i.e. "Is this True" being prompt 1. The files in the subset folder are named accordingly. 
+Example usage:
+	python main.py --model_name "meta-llama/Llama-2-7b-chat-hf" --input_file ../subsets/llama-7b-prompt-1.csv --prompt_type 1
+5. As it's running, you'll see a new folder named out created - it'll contain metadata about what you just ran so you can double check, alongside a csv which is the dataset as its being filled (its saved every 500 rows checked). If the program crashes for whatever reason, just run it again - the script's configured to check if the out file exists, and then it'll continue from the subsequent claim it was previously working on.
+6. When done, run translate.py and specify the file to be translated to facilitate manual annotations. 
+Example usage:
+	python translate.py --input_csv <file_name>
